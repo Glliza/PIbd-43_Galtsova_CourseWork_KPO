@@ -12,7 +12,7 @@ describe('LoginPage', () => {
     render(
       <BrowserRouter>
         <LoginPage />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
 
     expect(screen.getByText('Вход в систему')).toBeInTheDocument();
@@ -28,12 +28,16 @@ describe('LoginPage', () => {
     render(
       <BrowserRouter>
         <LoginPage />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
 
     // Заполняем поля
-    fireEvent.change(screen.getByLabelText('Логин'), { target: { value: 'admin' } });
-    fireEvent.change(screen.getByLabelText('Пароль'), { target: { value: '123' } });
+    fireEvent.change(screen.getByLabelText('Логин'), {
+      target: { value: 'admin' },
+    });
+    fireEvent.change(screen.getByLabelText('Пароль'), {
+      target: { value: '123' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Войти' }));
 
     // Ждем, пока запрос выполнится
@@ -54,11 +58,15 @@ describe('LoginPage', () => {
     render(
       <BrowserRouter>
         <LoginPage />
-      </BrowserRouter>
+      </BrowserRouter>,
     );
 
-    fireEvent.change(screen.getByLabelText('Логин'), { target: { value: 'admin' } });
-    fireEvent.change(screen.getByLabelText('Пароль'), { target: { value: 'wrong' } });
+    fireEvent.change(screen.getByLabelText('Логин'), {
+      target: { value: 'admin' },
+    });
+    fireEvent.change(screen.getByLabelText('Пароль'), {
+      target: { value: 'wrong' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Войти' }));
 
     await waitFor(() => {

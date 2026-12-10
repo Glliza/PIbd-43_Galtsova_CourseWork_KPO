@@ -1,4 +1,11 @@
-import { Routes, Route, Link, useLocation, Navigate, useNavigate } from 'react-router-dom';
+import {
+  Routes,
+  Route,
+  Link,
+  useLocation,
+  Navigate,
+  useNavigate,
+} from 'react-router-dom';
 import CabinetsPage from './pages/CabinetsPage';
 import DevicesPage from './pages/DevicesPage';
 import InventoryPage from './pages/InventoryPage';
@@ -38,24 +45,77 @@ const AppLayout = () => {
       {/* Верхняя панель */}
       <header className="navbar">
         <div className="logo">
-          Device<br />Manager
+          Device
+          <br />
+          Manager
         </div>
         <nav className="nav-links">
-          <Link to="/cabinets" className={location.pathname === '/cabinets' || location.pathname === '/' ? 'active' : ''}>Cabinets</Link>
-          <Link to="/devices" className={location.pathname === '/devices' ? 'active' : ''}>Devices</Link>
-          <Link to="/inventory" className={location.pathname === '/inventory' ? 'active' : ''}>Inventarization</Link>
+          <Link
+            to="/cabinets"
+            className={
+              location.pathname === '/cabinets' || location.pathname === '/'
+                ? 'active'
+                : ''
+            }
+          >
+            Cabinets
+          </Link>
+          <Link
+            to="/devices"
+            className={location.pathname === '/devices' ? 'active' : ''}
+          >
+            Devices
+          </Link>
+          <Link
+            to="/inventory"
+            className={location.pathname === '/inventory' ? 'active' : ''}
+          >
+            Inventarization
+          </Link>
         </nav>
-        <div className="user-profile" style={{ cursor: 'pointer' }} onClick={handleLogout}>
+        <div
+          className="user-profile"
+          style={{ cursor: 'pointer' }}
+          onClick={handleLogout}
+        >
           Administrator [→]
         </div>
       </header>
 
       {/* Контент страниц (защищенный) */}
       <Routes>
-        <Route path="/" element={<ProtectedRoute><CabinetsPage /></ProtectedRoute>} />
-        <Route path="/cabinets" element={<ProtectedRoute><CabinetsPage /></ProtectedRoute>} />
-        <Route path="/devices" element={<ProtectedRoute><DevicesPage /></ProtectedRoute>} />
-        <Route path="/inventory" element={<ProtectedRoute><InventoryPage /></ProtectedRoute>} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <CabinetsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cabinets"
+          element={
+            <ProtectedRoute>
+              <CabinetsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/devices"
+          element={
+            <ProtectedRoute>
+              <DevicesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/inventory"
+          element={
+            <ProtectedRoute>
+              <InventoryPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );

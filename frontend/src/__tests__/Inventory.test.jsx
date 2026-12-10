@@ -8,7 +8,8 @@ vi.mock('../api');
 describe('Инвентаризация', () => {
   it('Старт новой инвентаризации', async () => {
     api.get.mockImplementation((url) => {
-      if (url === '/inventories/active') return Promise.reject(new Error('No active'));
+      if (url === '/inventories/active')
+        return Promise.reject(new Error('No active'));
       return Promise.resolve({ data: [] });
     });
     api.post.mockResolvedValue({ data: { id: 1, items: [] } });
@@ -23,7 +24,13 @@ describe('Инвентаризация', () => {
 
   it('Отметка наличия (галочка)', async () => {
     api.get.mockImplementation((url) => {
-      if (url === '/inventories/active') return Promise.resolve({ data: { id: 1, items: [{ itemId: 10, deviceName: 'Принтер', checked: false }] } });
+      if (url === '/inventories/active')
+        return Promise.resolve({
+          data: {
+            id: 1,
+            items: [{ itemId: 10, deviceName: 'Принтер', checked: false }],
+          },
+        });
       if (url === '/inventories/history') return Promise.resolve({ data: [] });
       return Promise.resolve({ data: [] });
     });
@@ -34,7 +41,9 @@ describe('Инвентаризация', () => {
     fireEvent.click(checkbox);
 
     await waitFor(() => {
-      expect(api.put).toHaveBeenCalledWith('/inventories/items/10?isChecked=true');
+      expect(api.put).toHaveBeenCalledWith(
+        '/inventories/items/10?isChecked=true',
+      );
     });
   });
 });

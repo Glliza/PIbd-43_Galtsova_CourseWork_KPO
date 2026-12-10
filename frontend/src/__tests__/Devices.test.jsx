@@ -8,7 +8,17 @@ vi.mock('../api');
 describe('Управление техникой', () => {
   it('Отображение списка техники', async () => {
     api.get.mockImplementation((url) => {
-      if (url === '/devices') return Promise.resolve({ data: [{ id: 1, name: 'Принтер', inventoryNumber: '1000', status: 'IN_USE' }] });
+      if (url === '/devices')
+        return Promise.resolve({
+          data: [
+            {
+              id: 1,
+              name: 'Принтер',
+              inventoryNumber: '1000',
+              status: 'IN_USE',
+            },
+          ],
+        });
       if (url === '/devices/all') return Promise.resolve({ data: [] });
       if (url === '/cabinets') return Promise.resolve({ data: [] });
       return Promise.resolve({ data: [] });
