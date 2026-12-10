@@ -88,7 +88,6 @@ const DevicesPage = () => {
       setIsModalOpen(false);
       fetchData();
     } catch (error) {
-      // Достаем сообщение об ошибке из ответа бэкенда
       const errorMessage =
         error.response?.data?.message || 'Ошибка при сохранении техники';
       alert(errorMessage);
@@ -166,10 +165,12 @@ const DevicesPage = () => {
           <td>
             <FaEdit
               className="action-icon"
+              title="Изменить"
               onClick={() => handleOpenEdit(dev)}
             />
             <FaTrashAlt
               className="action-icon"
+              title="Удалить"
               onClick={() => handleDelete(dev.id)}
             />
           </td>
@@ -183,11 +184,10 @@ const DevicesPage = () => {
     });
   };
 
-  // Родители: только из того же кабинета и только те, у кого нет своего родителя
   const availableParents = allDevices.filter((d) => {
     if (d.id === editingDevice) return false;
     if (!formData.cabinetId) return false;
-    return d.cabinetId === formData.cabinetId && !d.parentId; // <-- Только корневые!
+    return d.cabinetId === formData.cabinetId && !d.parentId;
   });
 
   return (
@@ -260,8 +260,9 @@ const DevicesPage = () => {
             </h3>
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Название техники</label>
+                <label htmlFor="dev-name">Название техники</label>
                 <input
+                  id="dev-name"
                   type="text"
                   required
                   value={formData.name}
@@ -272,8 +273,9 @@ const DevicesPage = () => {
               </div>
 
               <div className="form-group">
-                <label>Кабинет</label>
+                <label htmlFor="dev-cabinet">Кабинет</label>
                 <select
+                  id="dev-cabinet"
                   required
                   value={formData.cabinetId || ''}
                   onChange={(e) => {
@@ -296,11 +298,11 @@ const DevicesPage = () => {
                 </select>
               </div>
 
-              {/* Показываем статус ТОЛЬКО при редактировании */}
               {editingDevice && (
                 <div className="form-group">
-                  <label>Статус</label>
+                  <label htmlFor="dev-status">Статус</label>
                   <select
+                    id="dev-status"
                     value={formData.status}
                     onChange={(e) =>
                       setFormData({ ...formData, status: e.target.value })
@@ -313,8 +315,9 @@ const DevicesPage = () => {
               )}
 
               <div className="form-group">
-                <label>Родительский элемент</label>
+                <label htmlFor="dev-parent">Родительский элемент</label>
                 <select
+                  id="dev-parent"
                   value={formData.parentId || ''}
                   onChange={(e) => {
                     const selectedValue = e.target.value;
