@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 import api from '../api';
 
@@ -53,7 +53,7 @@ const CabinetsPage = () => {
       }
       setIsModalOpen(false);
       fetchCabinets();
-    } catch (error) {
+    } catch {
       alert('Ошибка при сохранении. Возможно, такое название уже существует.');
     }
   };
@@ -63,7 +63,7 @@ const CabinetsPage = () => {
       try {
         await api.delete(`/cabinets/${id}`);
         fetchCabinets();
-      } catch (error) {
+      } catch {
         alert('Нельзя удалить кабинет, если к нему привязана техника!');
       }
     }

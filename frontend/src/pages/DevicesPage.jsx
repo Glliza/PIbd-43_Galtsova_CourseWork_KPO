@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   FaEdit,
   FaTrashAlt,
@@ -100,7 +100,7 @@ const DevicesPage = () => {
       try {
         await api.delete(`/devices/${id}`);
         fetchData();
-      } catch (error) {
+      } catch {
         alert(
           'Нельзя удалить устройство, пока к нему привязана другая техника!',
         );

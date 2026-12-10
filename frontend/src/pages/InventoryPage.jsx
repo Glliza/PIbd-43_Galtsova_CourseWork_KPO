@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   FaPlus,
   FaChevronDown,
@@ -28,7 +28,7 @@ const InventoryPage = () => {
           .filter((i) => i.children && i.children.length > 0)
           .map((i) => i.itemId);
         setExpandedRows(rootIds);
-      } catch (error) {
+      } catch {
         setActiveInventory(null);
       }
       const historyRes = await api.get('/inventories/history');
