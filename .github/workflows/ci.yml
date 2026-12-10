@@ -23,15 +23,24 @@ jobs:
         run: cd backend && ./gradlew checkstyleMain
       - name: Run Tests
         run: cd backend && ./gradlew test
+      - name: Generate JaCoCo Report
+        run: cd backend && ./gradlew jacocoTestReport
+      
       - name: Generate Allure Report
         run: cd backend && ./gradlew allureReport
-      
+
+      - name: Upload JaCoCo Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: backend/build/reports/jacoco/test/html/
+
       - name: Upload Allure Report
         uses: actions/upload-artifact@v4
         with:
           name: allure-report
           path: backend/build/reports/allure-report/allureReport/
-
+          
   # 2. Проверка фронтенда (React)
   frontend-lint-and-test:
     runs-on: ubuntu-latest
@@ -47,8 +56,15 @@ jobs:
         run: cd frontend && npx eslint src
       - name: Check Prettier formatting
         run: cd frontend && npx prettier --check src
-      - name: Run Tests 
-        run: cd frontend && npm test 
+      
+      - name: Run Tests with Coverage
+        run: cd frontend && npm run test:coverage
+
+      - name: Upload Coverage Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
 
   # 3. Сборка проекта
   build:
