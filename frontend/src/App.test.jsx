@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest'; 
 import { MemoryRouter } from 'react-router-dom';
 import App from './App';
+
 
 // Мокаем страницы, чтобы не рендерить их тяжелые компоненты
 vi.mock('./pages/CabinetsPage', () => ({ default: () => <div>Страница Кабинетов</div> }));
