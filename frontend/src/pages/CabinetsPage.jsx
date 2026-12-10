@@ -6,7 +6,11 @@ const CabinetsPage = () => {
   const [cabinets, setCabinets] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCabinet, setEditingCabinet] = useState(null); // Храним ID редактируемого кабинета
-  const [formData, setFormData] = useState({ name: '', description: '', capacity: 0 });
+  const [formData, setFormData] = useState({
+    name: '',
+    description: '',
+    capacity: 0,
+  });
 
   const fetchCabinets = async () => {
     try {
@@ -29,7 +33,11 @@ const CabinetsPage = () => {
 
   const handleOpenEdit = (cabinet) => {
     setEditingCabinet(cabinet.id);
-    setFormData({ name: cabinet.name, description: cabinet.description, capacity: cabinet.capacity });
+    setFormData({
+      name: cabinet.name,
+      description: cabinet.description,
+      capacity: cabinet.capacity,
+    });
     setIsModalOpen(true);
   };
 
@@ -63,9 +71,18 @@ const CabinetsPage = () => {
 
   return (
     <div className="page-container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '20px',
+        }}
+      >
         <h2>Управление кабинетами</h2>
-        <button className="btn" onClick={handleOpenCreate}>Добавить кабинет</button>
+        <button className="btn" onClick={handleOpenCreate}>
+          Добавить кабинет
+        </button>
       </div>
 
       <div className="table-wrapper">
@@ -87,8 +104,14 @@ const CabinetsPage = () => {
                 <td>{cab.description}</td>
                 <td>{cab.capacity}</td>
                 <td>
-                  <FaEdit className="action-icon" onClick={() => handleOpenEdit(cab)} />
-                  <FaTrashAlt className="action-icon" onClick={() => handleDelete(cab.id)} />
+                  <FaEdit
+                    className="action-icon"
+                    onClick={() => handleOpenEdit(cab)}
+                  />
+                  <FaTrashAlt
+                    className="action-icon"
+                    onClick={() => handleDelete(cab.id)}
+                  />
                 </td>
               </tr>
             ))}
@@ -100,38 +123,63 @@ const CabinetsPage = () => {
         <div className="modal-overlay">
           <div className="modal-content">
             <h3 style={{ textAlign: 'center', marginBottom: '20px' }}>
-              {editingCabinet ? 'Редактирование кабинета' : 'Добавление кабинета'}
+              {editingCabinet
+                ? 'Редактирование кабинета'
+                : 'Добавление кабинета'}
             </h3>
             <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <label>Название кабинета</label>
-                <input 
-                  type="text" 
-                  required 
-                  value={formData.name} 
-                  onChange={(e) => setFormData({...formData, name: e.target.value})} 
+                <input
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
                 />
               </div>
               <div className="form-group">
                 <label>Вместимость</label>
-                <input 
-                  type="number" 
-                  required 
-                  value={formData.capacity} 
-                  onChange={(e) => setFormData({...formData, capacity: parseInt(e.target.value)})} 
+                <input
+                  type="number"
+                  required
+                  value={formData.capacity}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      capacity: parseInt(e.target.value),
+                    })
+                  }
                 />
               </div>
               <div className="form-group">
                 <label>Описание</label>
-                <input 
-                  type="text" 
-                  value={formData.description} 
-                  onChange={(e) => setFormData({...formData, description: e.target.value})} 
+                <input
+                  type="text"
+                  value={formData.description}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description: e.target.value })
+                  }
                 />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px' }}>
-                <button type="button" className="btn" onClick={() => setIsModalOpen(false)}>Отмена</button>
-                <button type="submit" className="btn">Подтвердить</button>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  marginTop: '20px',
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setIsModalOpen(false)}
+                >
+                  Отмена
+                </button>
+                <button type="submit" className="btn">
+                  Подтвердить
+                </button>
               </div>
             </form>
           </div>

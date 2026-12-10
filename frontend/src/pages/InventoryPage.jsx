@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { FaPlus, FaChevronDown, FaChevronRight, FaFileAlt } from 'react-icons/fa';
+import {
+  FaPlus,
+  FaChevronDown,
+  FaChevronRight,
+  FaFileAlt,
+} from 'react-icons/fa';
 import api from '../api';
 
 const InventoryPage = () => {
@@ -7,7 +12,7 @@ const InventoryPage = () => {
   const [activeInventory, setActiveInventory] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [expandedRows, setExpandedRows] = useState([]);
-  
+
   // Состояния для отчета
   const [reportModalOpen, setReportModalOpen] = useState(false);
   const [selectedReport, setSelectedReport] = useState(null);
@@ -19,7 +24,9 @@ const InventoryPage = () => {
       try {
         const activeRes = await api.get('/inventories/active');
         setActiveInventory(activeRes.data);
-        const rootIds = activeRes.data.items.filter(i => i.children && i.children.length > 0).map(i => i.itemId);
+        const rootIds = activeRes.data.items
+          .filter((i) => i.children && i.children.length > 0)
+          .map((i) => i.itemId);
         setExpandedRows(rootIds);
       } catch (error) {
         setActiveInventory(null);
@@ -38,20 +45,28 @@ const InventoryPage = () => {
   }, []);
 
   const toggleRow = (id) => {
-    setExpandedRows(prev => prev.includes(id) ? prev.filter(rowId => rowId !== id) : [...prev, id]);
+    setExpandedRows((prev) =>
+      prev.includes(id) ? prev.filter((rowId) => rowId !== id) : [...prev, id],
+    );
   };
-  
+
   const toggleReportRow = (id) => {
-    setReportExpanded(prev => prev.includes(id) ? prev.filter(rowId => rowId !== id) : [...prev, id]);
+    setReportExpanded((prev) =>
+      prev.includes(id) ? prev.filter((rowId) => rowId !== id) : [...prev, id],
+    );
   };
 
   const handleStartInventory = async () => {
     try {
       const res = await api.post('/inventories/start');
       setActiveInventory(res.data);
-      const rootIds = res.data.items.filter(i => i.children && i.children.length > 0).map(i => i.itemId);
+      const rootIds = res.data.items
+        .filter((i) => i.children && i.children.length > 0)
+        .map((i) => i.itemId);
       setExpandedRows(rootIds);
-    } catch (error) { console.error(error); }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleToggleItem = async (itemId, currentStatus) => {
@@ -59,7 +74,9 @@ const InventoryPage = () => {
       await api.put(`/inventories/items/${itemId}?isChecked=${!currentStatus}`);
       const activeRes = await api.get('/inventories/active');
       setActiveInventory(activeRes.data);
-    } catch (error) { console.error(error); }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleCompleteInventory = async () => {
@@ -68,7 +85,9 @@ const InventoryPage = () => {
         await api.post(`/inventories/${activeInventory.id}/complete`);
         setActiveInventory(null);
         fetchData();
-      } catch (error) { console.error(error); }
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
@@ -76,16 +95,25 @@ const InventoryPage = () => {
   const handleOpenReport = (inv) => {
     setSelectedReport(inv);
     // Раскрываем все узлы в отчете по умолчанию
-    const rootIds = inv.items.filter(i => i.children && i.children.length > 0).map(i => i.itemId);
+    const rootIds = inv.items
+      .filter((i) => i.children && i.children.length > 0)
+      .map((i) => i.itemId);
     setReportExpanded(rootIds);
     setReportModalOpen(true);
   };
 
   const totalItems = activeInventory?.items?.length || 0;
-  const checkedItems = activeInventory?.items?.filter(i => i.checked).length || 0;
-  const progressPercent = totalItems === 0 ? 0 : Math.round((checkedItems / totalItems) * 100);
+  const checkedItems =
+    activeInventory?.items?.filter((i) => i.checked).length || 0;
+  const progressPercent =
+    totalItems === 0 ? 0 : Math.round((checkedItems / totalItems) * 100);
 
-  if (isLoading) return <div className="page-container"><h2>Загрузка...</h2></div>;
+  if (isLoading)
+    return (
+      <div className="page-container">
+        <h2>Загрузка...</h2>
+      </div>
+    );
 
   // Рендер строк (для активной и для отчета)
   const renderRows = (items, depth = 0, isReport = false) => {
@@ -100,8 +128,17 @@ const InventoryPage = () => {
       const row = (
         <tr key={item.itemId} className={depth > 0 ? 'child-row' : ''}>
           <td style={indentStyle}>
-            <span className="toggle-icon" onClick={() => hasChildren && toggleFn(item.itemId)}>
-              {hasChildren ? (isExpanded ? <FaChevronDown size={12} /> : <FaChevronRight size={12} />) : null}
+            <span
+              className="toggle-icon"
+              onClick={() => hasChildren && toggleFn(item.itemId)}
+            >
+              {hasChildren ? (
+                isExpanded ? (
+                  <FaChevronDown size={12} />
+                ) : (
+                  <FaChevronRight size={12} />
+                )
+              ) : null}
             </span>
             {item.inventoryNumber}
           </td>
@@ -110,8 +147,8 @@ const InventoryPage = () => {
             {isReport ? (
               <span>{item.checked ? 'Присутствует' : 'Отсутствует'}</span>
             ) : (
-              <input 
-                type="checkbox" 
+              <input
+                type="checkbox"
                 checked={item.checked}
                 onChange={() => handleToggleItem(item.itemId, item.checked)}
                 style={{ width: '20px', height: '20px', cursor: 'pointer' }}
@@ -130,10 +167,21 @@ const InventoryPage = () => {
 
   return (
     <div className="page-container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          marginBottom: '20px',
+        }}
+      >
         <h2>Инвентаризация</h2>
         {!activeInventory && (
-          <button className="btn" onClick={handleStartInventory} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button
+            className="btn"
+            onClick={handleStartInventory}
+            style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+          >
             <FaPlus /> Провести новую инвентаризацию
           </button>
         )}
@@ -141,13 +189,43 @@ const InventoryPage = () => {
 
       {activeInventory ? (
         <div>
-          <div style={{ padding: '20px', border: '1px solid #000', borderRadius: '8px', marginBottom: '20px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-              <strong>Прогресс: {checkedItems} из {totalItems} проверено</strong>
+          <div
+            style={{
+              padding: '20px',
+              border: '1px solid #000',
+              borderRadius: '8px',
+              marginBottom: '20px',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                marginBottom: '10px',
+              }}
+            >
+              <strong>
+                Прогресс: {checkedItems} из {totalItems} проверено
+              </strong>
               <strong>{progressPercent}%</strong>
             </div>
-            <div style={{ width: '100%', height: '10px', backgroundColor: '#c0c0c0', borderRadius: '5px', overflow: 'hidden' }}>
-              <div style={{ width: `${progressPercent}%`, height: '100%', backgroundColor: '#4caf50', transition: 'width 0.3s' }}></div>
+            <div
+              style={{
+                width: '100%',
+                height: '10px',
+                backgroundColor: '#c0c0c0',
+                borderRadius: '5px',
+                overflow: 'hidden',
+              }}
+            >
+              <div
+                style={{
+                  width: `${progressPercent}%`,
+                  height: '100%',
+                  backgroundColor: '#4caf50',
+                  transition: 'width 0.3s',
+                }}
+              ></div>
             </div>
           </div>
 
@@ -164,8 +242,16 @@ const InventoryPage = () => {
             </table>
           </div>
 
-          <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
-            <button className="btn" onClick={handleCompleteInventory}>Завершить инвентаризацию</button>
+          <div
+            style={{
+              marginTop: '20px',
+              display: 'flex',
+              justifyContent: 'flex-end',
+            }}
+          >
+            <button className="btn" onClick={handleCompleteInventory}>
+              Завершить инвентаризацию
+            </button>
           </div>
         </div>
       ) : (
@@ -173,23 +259,32 @@ const InventoryPage = () => {
           <h3 style={{ marginBottom: '15px' }}>История инвентаризаций</h3>
           <div className="table-wrapper">
             <table>
-                            <thead>
+              <thead>
                 <tr>
                   <th>№</th>
                   <th>Дата завершения</th>
                   <th>Проверено единиц</th>
                   <th>Расхождения</th>
-                  <th style={{ width: '80px', textAlign: 'center' }}>Действия</th>
+                  <th style={{ width: '80px', textAlign: 'center' }}>
+                    Действия
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {history.length === 0 ? (
-                  <tr><td colSpan="5" style={{ textAlign: 'center', padding: '20px' }}>История пуста</td></tr>
+                  <tr>
+                    <td
+                      colSpan="5"
+                      style={{ textAlign: 'center', padding: '20px' }}
+                    >
+                      История пуста
+                    </td>
+                  </tr>
                 ) : (
                   history.map((inv, index) => {
                     // Считаем ненайденные элементы
-                    const missingItems = inv.items.filter(i => !i.checked);
-                    
+                    const missingItems = inv.items.filter((i) => !i.checked);
+
                     return (
                       <tr key={inv.id}>
                         <td>{index + 1}</td>
@@ -200,17 +295,19 @@ const InventoryPage = () => {
                             <span>Расхождений нет</span>
                           ) : (
                             <div style={{ fontSize: '14px' }}>
-                              {missingItems.map(m => (
-                                <div key={m.itemId}>- {m.deviceName} (инв. № {m.inventoryNumber})</div>
+                              {missingItems.map((m) => (
+                                <div key={m.itemId}>
+                                  - {m.deviceName} (инв. № {m.inventoryNumber})
+                                </div>
                               ))}
                             </div>
                           )}
                         </td>
                         <td style={{ textAlign: 'center' }}>
-                          <FaFileAlt 
-                            className="action-icon" 
-                            title="Просмотреть детальный отчет" 
-                            onClick={() => handleOpenReport(inv)} 
+                          <FaFileAlt
+                            className="action-icon"
+                            title="Просмотреть детальный отчет"
+                            onClick={() => handleOpenReport(inv)}
                             style={{ margin: 0 }} // Убираем отступ, так как одна иконка
                           />
                         </td>
@@ -227,16 +324,38 @@ const InventoryPage = () => {
       {/* МОДАЛЬНОЕ ОКНО ОТЧЕТА */}
       {reportModalOpen && selectedReport && (
         <div className="modal-overlay">
-          <div className="modal-content" style={{ width: '800px', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div
+            className="modal-content"
+            style={{ width: '800px', maxHeight: '90vh', overflowY: 'auto' }}
+          >
             <h3 style={{ textAlign: 'center', marginBottom: '20px' }}>
-              Детальный отчет по инвентаризации от {new Date(selectedReport.endDate).toLocaleString()}
+              Детальный отчет по инвентаризации от{' '}
+              {new Date(selectedReport.endDate).toLocaleString()}
             </h3>
-            
+
             {/* Сводка */}
-            <div style={{ display: 'flex', justifyContent: 'space-around', marginBottom: '20px', padding: '15px', backgroundColor: '#D9D9D9', borderRadius: '8px', border: '1px solid #000' }}>
-              <div><strong>Всего единиц:</strong> {selectedReport.items.length}</div>
-              <div><strong>Присутствует:</strong> {selectedReport.items.filter(i => i.checked).length}</div>
-              <div><strong>Отсутствует:</strong> {selectedReport.items.filter(i => !i.checked).length}</div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-around',
+                marginBottom: '20px',
+                padding: '15px',
+                backgroundColor: '#D9D9D9',
+                borderRadius: '8px',
+                border: '1px solid #000',
+              }}
+            >
+              <div>
+                <strong>Всего единиц:</strong> {selectedReport.items.length}
+              </div>
+              <div>
+                <strong>Присутствует:</strong>{' '}
+                {selectedReport.items.filter((i) => i.checked).length}
+              </div>
+              <div>
+                <strong>Отсутствует:</strong>{' '}
+                {selectedReport.items.filter((i) => !i.checked).length}
+              </div>
             </div>
 
             {/* Дерево техники */}
@@ -253,8 +372,16 @@ const InventoryPage = () => {
               </table>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '20px' }}>
-              <button className="btn" onClick={() => setReportModalOpen(false)}>Закрыть</button>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'flex-end',
+                marginTop: '20px',
+              }}
+            >
+              <button className="btn" onClick={() => setReportModalOpen(false)}>
+                Закрыть
+              </button>
             </div>
           </div>
         </div>
