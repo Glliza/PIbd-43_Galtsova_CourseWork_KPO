@@ -1,6 +1,5 @@
 package com.example.backend;
 
-import com.example.backend.entity.Device;
 import com.example.backend.entity.Inventory;
 import com.example.backend.entity.InventoryStatus;
 import com.example.backend.repository.DeviceRepository;
@@ -13,7 +12,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Collections;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;

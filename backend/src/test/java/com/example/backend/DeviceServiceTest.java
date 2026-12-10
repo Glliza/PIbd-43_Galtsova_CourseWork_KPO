@@ -3,7 +3,6 @@ package com.example.backend;
 import com.example.backend.dto.DeviceRequest;
 import com.example.backend.entity.Cabinet;
 import com.example.backend.entity.Device;
-import com.example.backend.entity.DeviceStatus;
 import com.example.backend.repository.CabinetRepository;
 import com.example.backend.repository.DeviceRepository;
 import com.example.backend.service.DeviceService;
