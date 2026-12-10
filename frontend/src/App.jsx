@@ -1,17 +1,44 @@
 import {
-  BrowserRouter as Router,
   Routes,
   Route,
   Link,
   useLocation,
+  Navigate,
+  useNavigate,
 } from 'react-router-dom';
 import CabinetsPage from './pages/CabinetsPage';
 import DevicesPage from './pages/DevicesPage';
 import InventoryPage from './pages/InventoryPage';
+import LoginPage from './pages/LoginPage';
 import './App.css';
+
+// Компонент-обертка для защиты маршрутов
+const ProtectedRoute = ({ children }) => {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  return children;
+};
 
 const AppLayout = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const isLoginPage = location.pathname === '/login';
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    navigate('/login');
+  };
+
+  // Если мы на странице логина, показываем только её (без меню)
+  if (isLoginPage) {
+    return (
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+      </Routes>
+    );
+  }
 
   return (
     <div>
@@ -46,24 +73,56 @@ const AppLayout = () => {
             Inventarization
           </Link>
         </nav>
-        <div className="user-profile">Administrator [→]</div>
+        <div
+          className="user-profile"
+          style={{ cursor: 'pointer' }}
+          onClick={handleLogout}
+        >
+          Administrator [→]
+        </div>
       </header>
 
-      {/* Контент страниц */}
+      {/* Контент страниц (защищенный) */}
       <Routes>
-        <Route path="/" element={<CabinetsPage />} />
-        <Route path="/cabinets" element={<CabinetsPage />} />
-        <Route path="/devices" element={<DevicesPage />} />
-        <Route path="/inventory" element={<InventoryPage />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <CabinetsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cabinets"
+          element={
+            <ProtectedRoute>
+              <CabinetsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/devices"
+          element={
+            <ProtectedRoute>
+              <DevicesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/inventory"
+          element={
+            <ProtectedRoute>
+              <InventoryPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );
 };
 
-const App = () => (
-  <Router>
-    <AppLayout />
-  </Router>
-);
+// Сам компонент App теперь просто возвращает Layout.
+// Роутер (BrowserRouter) мы вынесем в main.jsx
+const App = () => <AppLayout />;
 
 export default App;

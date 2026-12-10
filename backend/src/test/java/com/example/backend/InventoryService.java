@@ -1,6 +1,7 @@
 package com.example.backend;
 
 import com.example.backend.entity.Inventory;
+import com.example.backend.entity.InventoryItem;
 import com.example.backend.entity.InventoryStatus;
 import com.example.backend.repository.DeviceRepository;
 import com.example.backend.repository.InventoryItemRepository;
@@ -45,5 +46,38 @@ class InventoryServiceTest {
 
         assertEquals("Уже есть активная инвентаризация!", exception.getMessage());
         verify(inventoryRepository, never()).save(any(Inventory.class));
+    }
+
+    @Test
+    void testCompleteInventory_Success() {
+        Long id = 1L;
+        Inventory inventory = new Inventory();
+        inventory.setId(id);
+        inventory.setStatus(InventoryStatus.ACTIVE);
+
+        when(inventoryRepository.findById(id)).thenReturn(Optional.of(inventory));
+
+        inventoryService.completeInventory(id);
+
+        assertEquals(InventoryStatus.COMPLETED, inventory.getStatus());
+        assertNotNull(inventory.getEndDate()); // Дата завершения должна появиться
+        verify(inventoryRepository, times(1)).save(inventory);
+    }
+
+    @Test
+    void testToggleItem_ThrowsException_WhenInventoryCompleted() {
+        Long itemId = 1L;
+        InventoryItem item = new InventoryItem();
+        item.setId(itemId);
+
+        Inventory inventory = new Inventory();
+        inventory.setStatus(InventoryStatus.COMPLETED); // Инвентаризация уже завершена
+        item.setInventory(inventory);
+
+        when(inventoryItemRepository.findById(itemId)).thenReturn(Optional.of(item));
+
+        assertThrows(RuntimeException.class, () -> {
+            inventoryService.toggleItem(itemId, true);
+        });
     }
 }

@@ -47,8 +47,8 @@ jobs:
         run: cd frontend && npx eslint src
       - name: Check Prettier formatting
         run: cd frontend && npx prettier --check src
-      - name: Run Tests (если они есть)
-        run: cd frontend && npm test -- --watchAll=false || echo "No tests yet"
+      - name: Run Tests 
+        run: cd frontend && npm test 
 
   # 3. Сборка проекта
   build:

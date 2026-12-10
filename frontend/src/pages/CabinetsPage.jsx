@@ -5,7 +5,7 @@ import api from '../api';
 const CabinetsPage = () => {
   const [cabinets, setCabinets] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingCabinet, setEditingCabinet] = useState(null); // Храним ID редактируемого кабинета
+  const [editingCabinet, setEditingCabinet] = useState(null);
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -45,10 +45,8 @@ const CabinetsPage = () => {
     e.preventDefault();
     try {
       if (editingCabinet) {
-        // Если редактируем — PUT запрос
         await api.put(`/cabinets/${editingCabinet}`, formData);
       } else {
-        // Если создаем — POST запрос
         await api.post('/cabinets', formData);
       }
       setIsModalOpen(false);
@@ -106,10 +104,12 @@ const CabinetsPage = () => {
                 <td>
                   <FaEdit
                     className="action-icon"
+                    title="Изменить"
                     onClick={() => handleOpenEdit(cab)}
                   />
                   <FaTrashAlt
                     className="action-icon"
+                    title="Удалить"
                     onClick={() => handleDelete(cab.id)}
                   />
                 </td>
@@ -129,8 +129,9 @@ const CabinetsPage = () => {
             </h3>
             <form onSubmit={handleSubmit}>
               <div className="form-group">
-                <label>Название кабинета</label>
+                <label htmlFor="cab-name">Название кабинета</label>
                 <input
+                  id="cab-name"
                   type="text"
                   required
                   value={formData.name}
@@ -140,8 +141,9 @@ const CabinetsPage = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Вместимость</label>
+                <label htmlFor="cab-capacity">Вместимость</label>
                 <input
+                  id="cab-capacity"
                   type="number"
                   required
                   value={formData.capacity}
@@ -154,8 +156,9 @@ const CabinetsPage = () => {
                 />
               </div>
               <div className="form-group">
-                <label>Описание</label>
+                <label htmlFor="cab-desc">Описание</label>
                 <input
+                  id="cab-desc"
                   type="text"
                   value={formData.description}
                   onChange={(e) =>
