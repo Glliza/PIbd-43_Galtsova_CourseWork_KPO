@@ -2,7 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
+  font-family: 'Bahnschrift Light', Arial, sans-serif; /* Основной шрифт */
 }
 
 body {
@@ -16,26 +16,29 @@ body {
   margin: 0 auto;
 }
 
+/* Заголовки — Bahnschrift Condensed */
 h2 {
-  font-size: 18px;
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
+  font-size: 20px;
   font-weight: 700;
   margin-bottom: 20px;
   color: #000;
 }
 
-/* 1. ШАПКА (увеличена, с отступами по бокам) */
+/* 1. ШАПКА */
 .navbar {
   display: flex;
   align-items: center;
   background-color: #8e999f;
-  padding: 35px 40px; /* Высота шапки */
-  border-radius: 0 0 25px 25px; /* Скругление снизу */
-  margin: 0 20px 30px 20px; /* Отступы по бокам */
+  padding: 15px 40px;
+  border-radius: 0 0 25px 25px;
+  margin: 0 20px 30px 20px;
 }
 
 .logo {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   font-weight: 900;
-  font-size: 32px; /* Увеличен логотип */
+  font-size: 32px;
   line-height: 1.1;
   margin-right: 60px;
   text-decoration: underline;
@@ -51,6 +54,7 @@ h2 {
 }
 
 .nav-links a {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   text-decoration: none;
   color: #000;
   font-weight: 700;
@@ -69,6 +73,7 @@ h2 {
 }
 
 .user-profile {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   font-size: 18px;
   font-weight: 700;
   display: flex;
@@ -78,6 +83,7 @@ h2 {
 }
 
 .btn {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   padding: 8px 25px;
   border: 1px solid #000;
   background-color: #d9d9d9;
@@ -93,19 +99,19 @@ h2 {
   background-color: #c0c0c0;
 }
 
-/* 2. ТАБЛИЦА (прозрачный фон) */
+/* 2. ТАБЛИЦА */
 .table-wrapper {
   border: 1px solid #000;
   border-radius: 12px;
   overflow: hidden;
   margin-top: 20px;
-  background-color: transparent; /* Прозрачный фон обертки */
+  background-color: transparent;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background-color: transparent; /* Прозрачная таблица */
+  background-color: transparent;
 }
 
 th,
@@ -114,17 +120,18 @@ td {
   padding: 15px;
   text-align: left;
   font-size: 15px;
-  background-color: transparent; /* Прозрачные ячейки */
+  background-color: transparent;
 }
 
 th {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   background-color: #d9d9d9;
   font-weight: 700;
 }
 
 /* Дочерние элементы */
 tr.child-row td {
-  background-color: #ced4d9; /* Только для дочерних строк */
+  background-color: #ced4d9;
 }
 
 .action-icon {
@@ -165,6 +172,7 @@ tr.child-row td {
 }
 
 .form-group label {
+  font-family: 'Bahnschrift Condensed', Arial, sans-serif;
   display: block;
   margin-bottom: 5px;
   font-size: 15px;

@@ -48,7 +48,6 @@ class InventoryIntegrationTest {
 
     @Test
     void testFullInventoryCycle() throws Exception {
-        // 1. Подготовка: создаем кабинет и технику
         Cabinet cabinet = new Cabinet();
         cabinet.setName("101");
         cabinet.setCapacity(5);
@@ -62,31 +61,25 @@ class InventoryIntegrationTest {
                 .build();
         deviceRepository.save(device);
 
-        // 2. Начинаем инвентаризацию
         String startResponse = mockMvc.perform(post("/api/inventories/start"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.items.size()").value(1))
                 .andReturn().getResponse().getContentAsString();
 
-        // Извлекаем ID инвентаризации и ID записи (itemId) из ответа
         Long inventoryId = objectMapper.readTree(startResponse).get("id").asLong();
         Long itemId = objectMapper.readTree(startResponse).get("items").get(0).get("itemId").asLong();
 
-        // 3. Отмечаем галочку (isChecked = true)
         mockMvc.perform(put("/api/inventories/items/" + itemId + "?isChecked=true"))
                 .andExpect(status().isOk());
 
-        // 4. Проверяем, что галочка сохранилась
         mockMvc.perform(get("/api/inventories/active"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].checked").value(true));
 
-        // 5. Завершаем инвентаризацию
         mockMvc.perform(post("/api/inventories/" + inventoryId + "/complete"))
                 .andExpect(status().isOk());
 
-        // 6. Проверяем историю
         mockMvc.perform(get("/api/inventories/history"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.size()").value(1))

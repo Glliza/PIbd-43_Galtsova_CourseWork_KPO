@@ -35,7 +35,6 @@ class AuthIntegrationTest {
 
     @Test
     void testRegisterAndLogin() throws Exception {
-        // 1. Регистрация
         AuthRequest registerRequest = new AuthRequest();
         registerRequest.setUsername("admin");
         registerRequest.setPassword("123");
@@ -46,7 +45,6 @@ class AuthIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string("Пользователь создан"));
 
-        // 2. Логин
         AuthRequest loginRequest = new AuthRequest();
         loginRequest.setUsername("admin");
         loginRequest.setPassword("123");
@@ -55,12 +53,11 @@ class AuthIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(loginRequest)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.token").exists()); // Проверяем, что вернулся токен
+                .andExpect(jsonPath("$.token").exists());
     }
 
     @Test
     void testLoginWithWrongPassword() throws Exception {
-        // Сначала регистрируем
         AuthRequest registerRequest = new AuthRequest();
         registerRequest.setUsername("admin");
         registerRequest.setPassword("123");
@@ -68,7 +65,6 @@ class AuthIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(registerRequest)));
 
-        // Пытаемся войти с неверным паролем
         AuthRequest loginRequest = new AuthRequest();
         loginRequest.setUsername("admin");
         loginRequest.setPassword("wrong_password");
@@ -76,14 +72,13 @@ class AuthIntegrationTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(loginRequest)))
-                .andExpect(status().isForbidden()); // Ожидаем 403 Forbidden
+                .andExpect(status().isForbidden());
     }
 
     @Test
     void testAccessDeniedWithoutToken() throws Exception {
-        // Пытаемся получить кабинеты без токена
         mockMvc.perform(get("/api/cabinets"))
-                .andExpect(status().isForbidden()); // Должно быть 403
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -92,19 +87,15 @@ class AuthIntegrationTest {
         request.setUsername("duplicate");
         request.setPassword("123");
 
-        // Первая регистрация
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isOk());
 
-        // Вторая регистрация с тем же логином (ожидаем ошибку, если вы добавили проверку в AuthController)
-        // Если проверки нет, тест нужно убрать или дописать её в контроллер.
     }
 
     @Test
     void testAccessSecuredEndpointWithValidToken() throws Exception {
-        // Регистрируем и логинимся
         AuthRequest request = new AuthRequest();
         request.setUsername("admin");
         request.setPassword("123");
@@ -120,7 +111,6 @@ class AuthIntegrationTest {
 
         String token = objectMapper.readTree(loginResponse).get("token").asText();
 
-        // Делаем запрос с токеном в заголовке
         mockMvc.perform(get("/api/cabinets")
                         .header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk()); // Доступ разрешен

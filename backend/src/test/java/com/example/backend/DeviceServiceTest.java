@@ -39,14 +39,11 @@ class DeviceServiceTest {
 
         Cabinet cabinet = new Cabinet();
         cabinet.setId(1L);
-        cabinet.setCapacity(1); // Вместимость 1
+        cabinet.setCapacity(1);
 
-        // Настраиваем репозиторий кабинетов
         when(cabinetRepository.findById(1L)).thenReturn(Optional.of(cabinet));
-        // Настраиваем репозиторий устройств (уже 1 устройство в кабинете)
         when(deviceRepository.findByCabinetId(1L)).thenReturn(Collections.singletonList(new Device()));
 
-        // Проверяем, что при создании вылетит ошибка
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             deviceService.createDevice(request);
         });
@@ -60,7 +57,6 @@ class DeviceServiceTest {
         Long id = 1L;
         Device device = new Device();
         device.setId(id);
-        // У устройства есть ребенок
         device.setChildren(Collections.singletonList(new Device()));
 
         when(deviceRepository.findById(id)).thenReturn(Optional.of(device));
@@ -80,7 +76,7 @@ class DeviceServiceTest {
         existing.setId(id);
 
         DeviceRequest request = new DeviceRequest();
-        request.setParentId(id); // Пытаемся сделать себя родителем
+        request.setParentId(id);
 
         when(deviceRepository.findById(id)).thenReturn(Optional.of(existing));
 
@@ -104,7 +100,7 @@ class DeviceServiceTest {
         parent.setId(3L);
         Cabinet parentCabinet = new Cabinet();
         parentCabinet.setId(3L);
-        parent.setCabinet(parentCabinet); // Родитель в другом кабинете
+        parent.setCabinet(parentCabinet);
 
         DeviceRequest request = new DeviceRequest();
         request.setCabinetId(2L);
@@ -126,7 +122,7 @@ class DeviceServiceTest {
         Long id = 1L;
         Device device = new Device();
         device.setId(id);
-        device.setChildren(Collections.emptyList()); // Нет детей
+        device.setChildren(Collections.emptyList());
 
         when(deviceRepository.findById(id)).thenReturn(Optional.of(device));
 

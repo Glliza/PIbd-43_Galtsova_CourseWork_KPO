@@ -102,9 +102,25 @@ const InventoryPage = () => {
     setReportModalOpen(true);
   };
 
-  const totalItems = activeInventory?.items?.length || 0;
-  const checkedItems =
-    activeInventory?.items?.filter((i) => i.checked).length || 0;
+  const countAllItems = (items) => {
+    let total = 0;
+    let checked = 0;
+    for (const item of items) {
+      total += 1;
+      if (item.checked) checked += 1;
+      if (item.children && item.children.length > 0) {
+        const childCounts = countAllItems(item.children);
+        total += childCounts.total;
+        checked += childCounts.checked;
+      }
+    }
+    return { total, checked };
+  };
+
+  const { total: totalItems, checked: checkedItems } = activeInventory
+    ? countAllItems(activeInventory.items)
+    : { total: 0, checked: 0 };
+
   const progressPercent =
     totalItems === 0 ? 0 : Math.round((checkedItems / totalItems) * 100);
 
@@ -289,7 +305,7 @@ const InventoryPage = () => {
                       <tr key={inv.id}>
                         <td>{index + 1}</td>
                         <td>{new Date(inv.endDate).toLocaleString()}</td>
-                        <td>{inv.items.length}</td>
+                        <td>{countAllItems(inv.items).total}</td>
                         <td>
                           {missingItems.length === 0 ? (
                             <span>Расхождений нет</span>

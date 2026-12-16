@@ -27,18 +27,14 @@ class CabinetServiceTest {
 
     @Test
     void testCreateCabinet_Success() {
-        // Дано: кабинет с названием "101"
         Cabinet cabinet = new Cabinet();
         cabinet.setName("101");
 
-        // Мокаем поведение репозитория
         when(cabinetRepository.existsByName("101")).thenReturn(false);
         when(cabinetRepository.save(any(Cabinet.class))).thenReturn(cabinet);
 
-        // Когда: вызываем метод создания
         Cabinet created = cabinetService.createCabinet(cabinet);
 
-        // Тогда: проверяем результат
         assertNotNull(created);
         verify(cabinetRepository, times(1)).save(cabinet);
     }
@@ -50,7 +46,6 @@ class CabinetServiceTest {
 
         when(cabinetRepository.existsByName("101")).thenReturn(true);
 
-        // Проверяем, что будет выброшено исключение
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             cabinetService.createCabinet(cabinet);
         });
@@ -81,7 +76,7 @@ class CabinetServiceTest {
         updatedDetails.setCapacity(20);
 
         when(cabinetRepository.findById(id)).thenReturn(Optional.of(existing));
-        when(cabinetRepository.existsByName("101-А")).thenReturn(false); // Новое имя свободно
+        when(cabinetRepository.existsByName("101-А")).thenReturn(false);
         when(cabinetRepository.save(any(Cabinet.class))).thenReturn(existing);
 
         Cabinet result = cabinetService.updateCabinet(id, updatedDetails);
@@ -97,7 +92,7 @@ class CabinetServiceTest {
         existing.setName("101");
 
         Cabinet updatedDetails = new Cabinet();
-        updatedDetails.setName("102"); // Имя занято другим кабинетом
+        updatedDetails.setName("102");
 
         when(cabinetRepository.findById(id)).thenReturn(Optional.of(existing));
         when(cabinetRepository.existsByName("102")).thenReturn(true);

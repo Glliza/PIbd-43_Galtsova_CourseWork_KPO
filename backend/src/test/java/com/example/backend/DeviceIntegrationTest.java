@@ -46,19 +46,16 @@ class DeviceIntegrationTest {
 
     @Test
     void testCreateDeviceAndGetIt() throws Exception {
-        // Создаем кабинет напрямую в БД
         Cabinet cabinet = new Cabinet();
         cabinet.setName("101");
         cabinet.setCapacity(10);
         cabinet = cabinetRepository.save(cabinet);
 
-        // Формируем запрос
         DeviceRequest request = new DeviceRequest();
         request.setName("Принтер HP");
         request.setStatus(DeviceStatus.IN_USE);
         request.setCabinetId(cabinet.getId());
 
-        // Отправляем POST-запрос на создание
         mockMvc.perform(post("/api/devices")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request)))
@@ -66,7 +63,6 @@ class DeviceIntegrationTest {
                 .andExpect(jsonPath("$.name").value("Принтер HP"))
                 .andExpect(jsonPath("$.inventoryNumber").exists());
 
-        // Проверяем, что GET возвращает эту технику
         mockMvc.perform(get("/api/devices"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.size()").value(1));
@@ -92,14 +88,12 @@ class DeviceIntegrationTest {
         request.setStatus(DeviceStatus.IN_USE);
         request.setCabinetId(cabinet.getId());
 
-        // Ловим исключение, которое выбрасывает MockMvc
         Exception exception = assertThrows(Exception.class, () -> {
             mockMvc.perform(post("/api/devices")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)));
         });
 
-        // Проверяем, что это именно та ошибка, которую мы ждем
         assertTrue(exception.getCause() instanceof RuntimeException);
         assertEquals("В кабинете нет свободных мест! Вместимость: 1", exception.getCause().getMessage());
     }

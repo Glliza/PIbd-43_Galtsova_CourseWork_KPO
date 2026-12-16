@@ -37,7 +37,7 @@ class CabinetIntegrationTest {
     }
 
     @Test
-    @WithMockUser(username = "admin", roles = {"ADMIN"}) // <--- АВТОРИЗАЦИЯ ДЛЯ ТЕСТА
+    @WithMockUser(username = "admin", roles = {"ADMIN"})
     void testCreateAndGetCabinet() throws Exception {
         Cabinet cabinet = new Cabinet();
         cabinet.setName("Тестовый кабинет");

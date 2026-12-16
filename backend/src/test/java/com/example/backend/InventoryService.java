@@ -36,7 +36,6 @@ class InventoryServiceTest {
 
     @Test
     void testStartInventory_ThrowsException_WhenActiveInventoryExists() {
-        // Говорим репозиторию, что уже есть активная инвентаризация
         when(inventoryRepository.findByStatus(InventoryStatus.ACTIVE))
                 .thenReturn(Optional.of(new Inventory()));
 
@@ -60,7 +59,7 @@ class InventoryServiceTest {
         inventoryService.completeInventory(id);
 
         assertEquals(InventoryStatus.COMPLETED, inventory.getStatus());
-        assertNotNull(inventory.getEndDate()); // Дата завершения должна появиться
+        assertNotNull(inventory.getEndDate());
         verify(inventoryRepository, times(1)).save(inventory);
     }
 
@@ -71,7 +70,7 @@ class InventoryServiceTest {
         item.setId(itemId);
 
         Inventory inventory = new Inventory();
-        inventory.setStatus(InventoryStatus.COMPLETED); // Инвентаризация уже завершена
+        inventory.setStatus(InventoryStatus.COMPLETED);
         item.setInventory(inventory);
 
         when(inventoryItemRepository.findById(itemId)).thenReturn(Optional.of(item));
