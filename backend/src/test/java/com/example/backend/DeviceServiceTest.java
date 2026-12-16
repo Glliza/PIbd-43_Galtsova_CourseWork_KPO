@@ -13,6 +13,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -55,17 +56,22 @@ class DeviceServiceTest {
     @Test
     void testDeleteDevice_ThrowsException_WhenHasChildren() {
         Long id = 1L;
-        Device device = new Device();
-        device.setId(id);
-        device.setChildren(Collections.singletonList(new Device()));
+        Device parent = new Device();
+        parent.setId(id);
 
-        when(deviceRepository.findById(id)).thenReturn(Optional.of(device));
+        Device child = new Device();
+        child.setId(2L);
+        child.setParent(parent); // У ребенка есть родитель
+
+        when(deviceRepository.findById(id)).thenReturn(Optional.of(parent));
+        // Возвращаем список, в котором есть ребенок (он ссылается на parent)
+        when(deviceRepository.findAll()).thenReturn(List.of(parent, child));
 
         RuntimeException exception = assertThrows(RuntimeException.class, () -> {
             deviceService.deleteDevice(id);
         });
 
-        assertEquals("Нельзя удалить устройство, пока к нему привязаны другие устройства.", exception.getMessage());
+        assertEquals("Нельзя удалить устройство, пока к нему привязаны другие устройства. Сначала отвяжите их.", exception.getMessage());
         verify(deviceRepository, never()).delete(any(Device.class));
     }
 
