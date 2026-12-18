@@ -179,8 +179,13 @@ public class DeviceService {
         Device device = deviceRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Устройство не найдено"));
 
-        if (device.getChildren() != null && !device.getChildren().isEmpty()) {
-            throw new RuntimeException("Нельзя удалить устройство, пока к нему привязаны другие устройства.");
+        // Проверяем только реальных детей через запрос к репозиторию
+        List<Device> children = deviceRepository.findAll().stream()
+                .filter(d -> d.getParent() != null && d.getParent().getId().equals(id))
+                .toList();
+
+        if (!children.isEmpty()) {
+            throw new RuntimeException("Нельзя удалить устройство, пока к нему привязаны другие устройства. Сначала отвяжите их.");
         }
 
         deviceRepository.delete(device);

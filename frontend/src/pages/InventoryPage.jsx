@@ -324,7 +324,7 @@ const InventoryPage = () => {
                             className="action-icon"
                             title="Просмотреть детальный отчет"
                             onClick={() => handleOpenReport(inv)}
-                            style={{ margin: 0 }} // Убираем отступ, так как одна иконка
+                            style={{ margin: 0 }}
                           />
                         </td>
                       </tr>
@@ -350,29 +350,33 @@ const InventoryPage = () => {
             </h3>
 
             {/* Сводка */}
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-around',
-                marginBottom: '20px',
-                padding: '15px',
-                backgroundColor: '#D9D9D9',
-                borderRadius: '8px',
-                border: '1px solid #000',
-              }}
-            >
-              <div>
-                <strong>Всего единиц:</strong> {selectedReport.items.length}
-              </div>
-              <div>
-                <strong>Присутствует:</strong>{' '}
-                {selectedReport.items.filter((i) => i.checked).length}
-              </div>
-              <div>
-                <strong>Отсутствует:</strong>{' '}
-                {selectedReport.items.filter((i) => !i.checked).length}
-              </div>
-            </div>
+            {(() => {
+              const { total, checked } = countAllItems(selectedReport.items);
+              const missing = total - checked;
+              return (
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-around',
+                    marginBottom: '20px',
+                    padding: '15px',
+                    backgroundColor: '#D9D9D9',
+                    borderRadius: '8px',
+                    border: '1px solid #000',
+                  }}
+                >
+                  <div>
+                    <strong>Всего единиц:</strong> {total}
+                  </div>
+                  <div>
+                    <strong>Присутствует:</strong> {checked}
+                  </div>
+                  <div>
+                    <strong>Отсутствует:</strong> {missing}
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Дерево техники */}
             <div className="table-wrapper" style={{ marginTop: 0 }}>

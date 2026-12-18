@@ -44,7 +44,7 @@ public class Device {
     @Schema(example = "null")
     private Device parent;
 
-    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "parent")
     @JsonIgnoreProperties({"parent", "cabinet"})
     @Schema(hidden = true)
     private List<Device> children;

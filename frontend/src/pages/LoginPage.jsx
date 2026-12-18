@@ -15,7 +15,7 @@ const LoginPage = () => {
     try {
       const response = await api.post('/auth/login', { username, password });
       localStorage.setItem('token', response.data.token);
-      navigate('/devices');
+      navigate('/cabinets');
     } catch (err) {
       setError('Неверный логин или пароль');
     }
