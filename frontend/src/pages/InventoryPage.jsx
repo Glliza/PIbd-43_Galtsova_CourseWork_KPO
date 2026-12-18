@@ -324,7 +324,7 @@ const InventoryPage = () => {
                             className="action-icon"
                             title="Просмотреть детальный отчет"
                             onClick={() => handleOpenReport(inv)}
-                            style={{ margin: 0 }} // Убираем отступ, так как одна иконка
+                            style={{ margin: 0 }} 
                           />
                         </td>
                       </tr>
