@@ -324,7 +324,7 @@ const InventoryPage = () => {
                             className="action-icon"
                             title="Просмотреть детальный отчет"
                             onClick={() => handleOpenReport(inv)}
-                            style={{ margin: 0 }} 
+                            style={{ margin: 0 }}
                           />
                         </td>
                       </tr>
@@ -349,7 +349,7 @@ const InventoryPage = () => {
               {new Date(selectedReport.endDate).toLocaleString()}
             </h3>
 
-                        {/* Сводка */}
+            {/* Сводка */}
             {(() => {
               const { total, checked } = countAllItems(selectedReport.items);
               const missing = total - checked;
@@ -365,9 +365,15 @@ const InventoryPage = () => {
                     border: '1px solid #000',
                   }}
                 >
-                  <div><strong>Всего единиц:</strong> {total}</div>
-                  <div><strong>Присутствует:</strong> {checked}</div>
-                  <div><strong>Отсутствует:</strong> {missing}</div>
+                  <div>
+                    <strong>Всего единиц:</strong> {total}
+                  </div>
+                  <div>
+                    <strong>Присутствует:</strong> {checked}
+                  </div>
+                  <div>
+                    <strong>Отсутствует:</strong> {missing}
+                  </div>
                 </div>
               );
             })()}
